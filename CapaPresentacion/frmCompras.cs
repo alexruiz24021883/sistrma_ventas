@@ -103,42 +103,65 @@ namespace CapaPresentacion
 
         private void btnagregarproducto_Click(object sender, EventArgs e)
         {
-            decimal preciocompra = 0;
-            decimal precioventa = 0;
-            bool producto_existe = false;
 
-            if (int.Parse(txtidproducto.Text) == 0)
             {
-                MessageBox.Show("Debe seleccionar un producto", "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
-
-            if (!decimal.TryParse(txtpreciocompra.Text, out preciocompra))
-            {
-                MessageBox.Show("Precio Compra - Formato moneda incorrecto", "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                txtpreciocompra.Select();
-                return;
-            }
-
-            if (!decimal.TryParse(txtprecioventa.Text, out precioventa))
-            {
-                MessageBox.Show("Precio Venta - Formato moneda incorrecto", "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                txtprecioventa.Select();
-                return;
-            }
-
-            foreach (DataGridViewRow fila in dgvdata.Rows)
-            {
-                if (fila.Cells["IdProducto"].Value.ToString() == txtidproducto.Text)
                 {
-                    producto_existe = true;
-                    break;
+                    //  Validación de margen de gananciqa
+
+                    decimal precioCompra = 0;
+                    decimal precioVenta = 0;
+
+                   
+                    decimal.TryParse(txtpreciocompra.Text, out precioCompra);
+                    decimal.TryParse(txtprecioventa.Text, out precioVenta);
+
+                    //  precio de compra NO puede ser >= al de venta
+                    if (precioCompra >= precioVenta)
+                    {
+                        MessageBox.Show("El precio de compra no puede ser igual o mayor al precio de venta. Ajuste los precios para asegurar un margen de ganancia.", "Error en Precios", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+                        txtprecioventa.Focus();
+                        return; 
+                    }
                 }
-            }
 
-            if (!producto_existe) {
+                decimal preciocompra = 0;
+                decimal precioventa = 0;
+                bool producto_existe = false;
 
-                dgvdata.Rows.Add(new object[] {
+                if (int.Parse(txtidproducto.Text) == 0)
+                {
+                    MessageBox.Show("Debe seleccionar un producto", "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    return;
+                }
+
+                if (!decimal.TryParse(txtpreciocompra.Text, out preciocompra))
+                {
+                    MessageBox.Show("Precio Compra - Formato moneda incorrecto", "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    txtpreciocompra.Select();
+                    return;
+                }
+
+                if (!decimal.TryParse(txtprecioventa.Text, out precioventa))
+                {
+                    MessageBox.Show("Precio Venta - Formato moneda incorrecto", "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                    txtprecioventa.Select();
+                    return;
+                }
+
+                foreach (DataGridViewRow fila in dgvdata.Rows)
+                {
+                    if (fila.Cells["IdProducto"].Value.ToString() == txtidproducto.Text)
+                    {
+                        producto_existe = true;
+                        break;
+                    }
+                }
+
+                if (!producto_existe)
+                {
+
+                    dgvdata.Rows.Add(new object[] {
                     txtidproducto.Text,
                     txtproducto.Text,
                     preciocompra.ToString("0.00"),
@@ -148,12 +171,13 @@ namespace CapaPresentacion
 
                 });
 
-                calcularTotal();
-                limpiarProducto();
-                txtcodproducto.Select();
+                    calcularTotal();
+                    limpiarProducto();
+                    txtcodproducto.Select();
+
+                }
 
             }
-            
         }
 
         private void limpiarProducto()
@@ -328,6 +352,11 @@ namespace CapaPresentacion
             else {
                 MessageBox.Show(mensaje, "Mensaje", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
 
         }
     }

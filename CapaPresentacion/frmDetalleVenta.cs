@@ -149,5 +149,15 @@ namespace CapaPresentacion
                 }
             }
         }
+
+        private void label26_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtmontocambio_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

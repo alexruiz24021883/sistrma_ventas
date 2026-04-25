@@ -72,68 +72,86 @@ namespace CapaPresentacion
 
         private void btnguardar_Click(object sender, EventArgs e)
         {
-            string mensaje = string.Empty;
 
-            Usuario objusuario = new Usuario() {
-                IdUsuario = Convert.ToInt32(txtid.Text),
-                Documento = txtdocumento.Text,
-                NombreCompleto = txtnombrecompleto.Text,
-                Correo = txtcorreo.Text,
-                Clave = txtclave.Text,
-                oRol = new Rol() { IdRol = Convert.ToInt32(((OpcionCombo)cborol.SelectedItem).Valor) },
-                Estado = Convert.ToInt32(((OpcionCombo)cboestado.SelectedItem).Valor) == 1 ? true : false
-            };
-
-            if (objusuario.IdUsuario == 0)
             {
-                int idusuariogenerado = new CN_Usuario().Registrar(objusuario, out mensaje);
+                //  Confirmacinn de contraseña
 
-                if (idusuariogenerado != 0)
+                if (txtclave.Text != txtconfirmarclave.Text)
                 {
+                    MessageBox.Show("Las contraseñas no coinciden. Por favor, escríbalas de nuevo.", "Error de Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-                    dgvdata.Rows.Add(new object[] {"",idusuariogenerado,txtdocumento.Text,txtnombrecompleto.Text,txtcorreo.Text,txtclave.Text,
+
+                    txtconfirmarclave.Clear();
+                    txtconfirmarclave.Focus();
+
+                    return;
+                }
+                string mensaje = string.Empty;
+
+                Usuario objusuario = new Usuario()
+                {
+                    IdUsuario = Convert.ToInt32(txtid.Text),
+                    Documento = txtdocumento.Text,
+                    NombreCompleto = txtnombrecompleto.Text,
+                    Correo = txtcorreo.Text,
+                    Clave = txtclave.Text,
+                    oRol = new Rol() { IdRol = Convert.ToInt32(((OpcionCombo)cborol.SelectedItem).Valor) },
+                    Estado = Convert.ToInt32(((OpcionCombo)cboestado.SelectedItem).Valor) == 1 ? true : false
+                };
+
+                if (objusuario.IdUsuario == 0)
+                {
+                    int idusuariogenerado = new CN_Usuario().Registrar(objusuario, out mensaje);
+
+                    if (idusuariogenerado != 0)
+                    {
+
+                        dgvdata.Rows.Add(new object[] {"",idusuariogenerado,txtdocumento.Text,txtnombrecompleto.Text,txtcorreo.Text,txtclave.Text,
                 ((OpcionCombo)cborol.SelectedItem).Valor.ToString(),
                 ((OpcionCombo)cborol.SelectedItem).Texto.ToString(),
                 ((OpcionCombo)cboestado.SelectedItem).Valor.ToString(),
                 ((OpcionCombo)cboestado.SelectedItem).Texto.ToString()
                 });
 
-                    Limpiar();
+                        Limpiar();
+                    }
+                    else
+                    {
+                        MessageBox.Show(mensaje);
+                    }
+
+
                 }
                 else
                 {
-                    MessageBox.Show(mensaje);
+                    bool resultado = new CN_Usuario().Editar(objusuario, out mensaje);
+
+                    if (resultado)
+                    {
+                        DataGridViewRow row = dgvdata.Rows[Convert.ToInt32(txtindice.Text)];
+                        row.Cells["Id"].Value = txtid.Text;
+                        row.Cells["Documento"].Value = txtdocumento.Text;
+                        row.Cells["NombreCompleto"].Value = txtnombrecompleto.Text;
+                        row.Cells["Correo"].Value = txtcorreo.Text;
+                        row.Cells["Clave"].Value = txtclave.Text;
+                        row.Cells["IdRol"].Value = ((OpcionCombo)cborol.SelectedItem).Valor.ToString();
+                        row.Cells["Rol"].Value = ((OpcionCombo)cborol.SelectedItem).Texto.ToString();
+                        row.Cells["EstadoValor"].Value = ((OpcionCombo)cboestado.SelectedItem).Valor.ToString();
+                        row.Cells["Estado"].Value = ((OpcionCombo)cboestado.SelectedItem).Texto.ToString();
+
+                        Limpiar();
+                    }
+                    else
+                    {
+                        MessageBox.Show(mensaje);
+                    }
                 }
+
+
+
 
 
             }
-            else {
-                bool resultado = new CN_Usuario().Editar(objusuario, out mensaje);
-
-                if (resultado)
-                {
-                    DataGridViewRow row = dgvdata.Rows[Convert.ToInt32(txtindice.Text)];
-                    row.Cells["Id"].Value = txtid.Text;
-                    row.Cells["Documento"].Value = txtdocumento.Text;
-                    row.Cells["NombreCompleto"].Value = txtnombrecompleto.Text;
-                    row.Cells["Correo"].Value = txtcorreo.Text;
-                    row.Cells["Clave"].Value = txtclave.Text;
-                    row.Cells["IdRol"].Value = ((OpcionCombo)cborol.SelectedItem).Valor.ToString();
-                    row.Cells["Rol"].Value = ((OpcionCombo)cborol.SelectedItem).Texto.ToString();
-                    row.Cells["EstadoValor"].Value = ((OpcionCombo)cboestado.SelectedItem).Valor.ToString();
-                    row.Cells["Estado"].Value = ((OpcionCombo)cboestado.SelectedItem).Texto.ToString();
-
-                    Limpiar();
-                }
-                else {
-                    MessageBox.Show(mensaje);
-                }
-            }
-
-
-          
-           
-           
         }
 
 
@@ -269,6 +287,21 @@ namespace CapaPresentacion
         private void btnlimpiar_Click(object sender, EventArgs e)
         {
             Limpiar();
+        }
+
+        private void txtclave_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

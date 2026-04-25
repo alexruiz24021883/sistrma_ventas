@@ -228,5 +228,10 @@ namespace CapaPresentacion
         {
             Limpiar();
         }
+
+        private void txtdescripcion_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

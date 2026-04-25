@@ -16,5 +16,15 @@ namespace CapaPresentacion.Modales
         {
             InitializeComponent();
         }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void mdAcercade_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
